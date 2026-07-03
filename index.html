@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Nueva Casa Real Estate | Demo Digital Profile</title>
+  <meta name="description" content="Demo ψηφιακό προφίλ Nueva Casa Real Estate για ακίνητα στην Πάτρα.">
+  <meta name="theme-color" content="#071317">
+
+  <meta property="og:title" content="Nueva Casa Real Estate">
+  <meta property="og:description" content="Demo ψηφιακό προφίλ για αγορά, πώληση και ενοικίαση ακινήτων.">
+  <meta property="og:image" content="logo.webp">
+  <meta property="og:type" content="website">
+
+  <style>
+    :root {
+      --dark: #071317;
+      --dark-2: #0c2027;
+      --dark-3: #12323b;
+      --cyan: #61d6e8;
+      --cyan-2: #34bcd1;
+      --cyan-soft: rgba(97, 214, 232, 0.18);
+      --white: #ffffff;
+      --text: #eaffff;
+      --muted: rgba(234, 255, 255, 0.72);
+      --line: rgba(97, 214, 232, 0.25);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(97, 214, 232, 0.26), transparent 32%),
+        radial-gradient(circle at bottom right, rgba(52, 188, 209, 0.18), transparent 30%),
+        linear-gradient(145deg, #04080a, #071317 42%, #0c2027);
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.28;
+      background-image:
+        linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 34px 34px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      position: relative;
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 16px 14px 80px;
+    }
+
+    .demo-bar {
+      border: 1px solid var(--line);
+      background: rgba(97, 214, 232, 0.12);
+      border-radius: 18px;
+      padding: 12px 14px;
+      text-align: center;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.28);
+    }
+
+    .demo-bar strong {
+      display: block;
+      color: var(--cyan);
+      font-size: 14px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .demo-bar span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .demo-fixed {
+      position: fixed;
+      right: 12px;
+      bottom: 12px;
+      z-index: 10;
+      background: linear-gradient(135deg, var(--cyan), var(--cyan-2));
+      color: #061317;
+      padding: 10px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.35);
+      border: 1px solid rgba(255,255,255,0.45);
+    }
+
+    .hero {
+      border-radius: 30px;
+      padding: 22px 17px;
+      text-align: center;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03)),
+        linear-gradient(145deg, rgba(10,26,32,0.96), rgba(5,12,15,0.94));
+      border: 1px solid var(--line);
+      box-shadow: 0 24px 55px rgba(0,0,0,0.42);
+      overflow: hidden;
+    }
+
+    .logo-card {
+      width: 168px;
+      height: 168px;
+      margin: 0 auto 16px;
+      border-radius: 30px;
+      padding: 7px;
+      background: linear-gradient(135deg, var(--cyan), rgba(255,255,255,0.12), var(--cyan-2));
+      box-shadow: 0 0 38px rgba(97,214,232,0.22);
+    }
+
+    .logo-card-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #071317;
+    }
+
+    .logo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .mini-label {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--cyan);
+      background: rgba(97,214,232,0.08);
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--cyan);
+      font-size: 38px;
+      line-height: 0.98;
+      letter-spacing: -1px;
+      text-shadow: 0 0 24px rgba(97,214,232,0.28);
+    }
+
+    .subtitle {
+      margin: 12px auto 0;
+      max-width: 520px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .hero-buttons,
+    .grid,
+    .choices {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .hero-buttons {
+      margin-top: 20px;
+    }
+
+    .section {
+      margin-top: 16px;
+      border-radius: var(--radius);
+      padding: 17px 15px;
+      background: rgba(255,255,255,0.075);
+      border: 1px solid var(--line);
+      box-shadow: 0 16px 42px rgba(0,0,0,0.25);
+    }
+
+    .section h2 {
+      margin: 0 0 8px;
+      color: var(--white);
+      font-size: 22px;
+      line-height: 1.15;
+    }
+
+    .section p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .btn {
+      min-height: 58px;
+      border-radius: 18px;
+      padding: 14px 15px;
+      border: 1px solid transparent;
+      font-size: 15px;
+      font-weight: 900;
+      line-height: 1.25;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      color: #061317;
+      background: linear-gradient(135deg, #7deafd, var(--cyan), var(--cyan-2));
+      box-shadow: 0 12px 28px rgba(52,188,209,0.28);
+    }
+
+    .btn-dark {
+      color: var(--white);
+      background: linear-gradient(135deg, rgba(255,255,255,0.10), rgba(255,255,255,0.03));
+      border-color: var(--line);
+    }
+
+    .btn-dark:hover,
+    .btn-choice:hover {
+      border-color: rgba(97,214,232,0.55);
+      box-shadow: 0 0 0 3px rgba(97,214,232,0.10);
+    }
+
+    .btn-choice {
+      color: var(--white);
+      justify-content: space-between;
+      text-align: left;
+      background: rgba(255,255,255,0.06);
+      border-color: var(--line);
+    }
+
+    .btn-choice::after {
+      content: "›";
+      color: var(--cyan);
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    .btn-choice.active {
+      background: linear-gradient(135deg, #7deafd, var(--cyan), var(--cyan-2));
+      color: #061317;
+      border-color: transparent;
+    }
+
+    .btn-choice.active::after {
+      color: #061317;
+    }
+
+    .form-box {
+      margin-top: 13px;
+      border-radius: 20px;
+      padding: 14px;
+      background: rgba(0,0,0,0.22);
+      border: 1px solid rgba(97,214,232,0.18);
+    }
+
+    .field {
+      margin-bottom: 10px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 6px;
+      color: rgba(234,255,255,0.88);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      border: 1px solid rgba(97,214,232,0.24);
+      border-radius: 14px;
+      padding: 12px 13px;
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--white);
+      background: rgba(255,255,255,0.08);
+      outline: none;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: rgba(234,255,255,0.42);
+    }
+
+    .field textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(97,214,232,0.12);
+    }
+
+    .small-note {
+      margin: 9px 0 0;
+      color: rgba(234,255,255,0.58);
+      font-size: 12px;
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    .info-box {
+      margin-top: 12px;
+      border-radius: 16px;
+      padding: 12px 13px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(97,214,232,0.16);
+      color: rgba(234,255,255,0.88);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .info-box strong {
+      display: block;
+      color: var(--cyan);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 4px;
+    }
+
+    .faces {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .face-card {
+      min-height: 112px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+    }
+
+    .face-card:active {
+      transform: scale(0.97);
+    }
+
+    .face-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid var(--cyan);
+      position: relative;
+      box-shadow: 0 0 22px rgba(97,214,232,0.18);
+    }
+
+    .face-icon::before,
+    .face-icon::after {
+      content: "";
+      position: absolute;
+      top: 15px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--cyan);
+    }
+
+    .face-icon::before {
+      left: 13px;
+    }
+
+    .face-icon::after {
+      right: 13px;
+    }
+
+    .mouth {
+      position: absolute;
+      left: 50%;
+      bottom: 12px;
+      width: 22px;
+      height: 11px;
+      transform: translateX(-50%);
+      border: 3px solid var(--cyan);
+      border-left: 0;
+      border-right: 0;
+      border-top: 0;
+      border-radius: 0 0 20px 20px;
+    }
+
+    .face-neutral .mouth {
+      width: 22px;
+      height: 0;
+      bottom: 15px;
+      border: 0;
+      border-top: 3px solid var(--cyan);
+      border-radius: 0;
+    }
+
+    .face-sad .mouth {
+      bottom: 8px;
+      transform: translateX(-50%) rotate(180deg);
+    }
+
+    .face-label {
+      margin-top: 9px;
+      font-size: 12px;
+      font-weight: 900;
+      color: rgba(234,255,255,0.86);
+    }
+
+    .footer {
+      margin-top: 18px;
+      padding-top: 8px;
+      text-align: center;
+      color: rgba(234,255,255,0.58);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .footer a {
+      color: var(--cyan);
+      font-weight: 800;
+    }
+
+    @media (min-width: 640px) {
+      .hero-buttons,
+      .grid,
+      .choices {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      h1 {
+        font-size: 52px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="demo-fixed">DEMO 7 ΗΜΕΡΩΝ</div>
+
+  <main class="page">
+
+    <div class="demo-bar">
+      <strong>Demo ψηφιακό προφίλ Nueva Casa</strong>
+      <span>Δοκιμαστική παρουσίαση για 7 ημέρες με ενεργές λειτουργίες επικοινωνίας.</span>
+    </div>
+
+    <section class="hero">
+      <span class="mini-label">Smart NFC Real Estate Page</span>
+
+      <div class="logo-card">
+        <div class="logo-card-inner">
+          <img src="logo.webp" alt="Nueva Casa Real Estate">
+        </div>
+      </div>
+
+      <h1>Nueva Casa<br>Real Estate</h1>
+      <p class="subtitle">
+        Αγορά, πώληση και ενοικίαση ακινήτων στην Πάτρα με γρήγορη επικοινωνία.
+      </p>
+
+      <div class="hero-buttons">
+        <a class="btn btn-primary" href="#interest">Βρείτε ή αναθέστε ακίνητο</a>
+        <a class="btn btn-dark" href="tel:+302614010635">Καλέστε το γραφείο</a>
+      </div>
+    </section>
+
+    <section class="section" id="interest">
+      <h2>Τι θέλετε να κάνετε;</h2>
+      <p>Επιλέξτε την ανάγκη σας και στείλτε οργανωμένο email στο γραφείο.</p>
+
+      <div class="choices">
+        <button class="btn btn-choice active" type="button" data-value="Ψάχνω ακίνητο για αγορά">Ψάχνω ακίνητο για αγορά</button>
+        <button class="btn btn-choice" type="button" data-value="Ψάχνω ακίνητο για ενοικίαση">Ψάχνω ακίνητο για ενοικίαση</button>
+        <button class="btn btn-choice" type="button" data-value="Έχω ακίνητο για πώληση">Έχω ακίνητο για πώληση</button>
+        <button class="btn btn-choice" type="button" data-value="Έχω ακίνητο για ενοικίαση">Έχω ακίνητο για ενοικίαση</button>
+      </div>
+
+      <div class="form-box">
+        <form id="interestForm">
+          <div class="field">
+            <label for="interest">Ενδιαφέρον</label>
+            <input id="interest" type="text" value="Ψάχνω ακίνητο για αγορά" readonly>
+          </div>
+
+          <div class="field">
+            <label for="name">Ονοματεπώνυμο</label>
+            <input id="name" type="text" placeholder="Γράψτε το όνομά σας" required>
+          </div>
+
+          <div class="field">
+            <label for="phone">Τηλέφωνο</label>
+            <input id="phone" type="tel" placeholder="Γράψτε το τηλέφωνό σας" required>
+          </div>
+
+          <div class="field">
+            <label for="area">Περιοχή</label>
+            <input id="area" type="text" placeholder="Περιοχή ενδιαφέροντος ή ακινήτου">
+          </div>
+
+          <div class="field">
+            <label for="price">Budget / Τιμή</label>
+            <input id="price" type="text" placeholder="π.χ. έως 120.000€ ή 650€/μήνα">
+          </div>
+
+          <div class="field">
+            <label for="comment">Σύντομο σχόλιο</label>
+            <textarea id="comment" placeholder="Γράψτε κάτι σύντομο αν θέλετε"></textarea>
+          </div>
+
+          <button class="btn btn-primary" type="submit">Αποστολή στο Nueva Casa</button>
+          <div class="small-note">Θα ανοίξει έτοιμο email προς το γραφείο.</div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Ακίνητα & υπηρεσίες</h2>
+
+      <div class="grid">
+        <a class="btn btn-dark" href="https://nuevacasa.estate/search">Αναζήτηση ακινήτων</a>
+        <a class="btn btn-dark" href="https://nuevacasa.estate/listings?listingType=for+sale">Ακίνητα προς πώληση</a>
+        <a class="btn btn-dark" href="https://nuevacasa.estate/listings?listingType=for+rent">Ακίνητα προς ενοικίαση</a>
+        <a class="btn btn-dark" href="https://nuevacasa.estate/submit">Ανάθεση ακινήτου</a>
+        <a class="btn btn-dark" href="https://nuevacasa.estate/request">Ζήτηση ακινήτου</a>
+        <a class="btn btn-primary" href="https://nuevacasa.estate/">Visit the website</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Επικοινωνία</h2>
+
+      <div class="grid">
+        <a class="btn btn-primary" href="tel:+302614010635">2614 010 635</a>
+        <a class="btn btn-dark" href="mailto:nueva_casa@outlook.com">Στείλτε email</a>
+        <a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&query=Nueva%20Casa%20Real%20Estate%20Miaouli%2031%20Patra">Google Maps</a>
+        <a class="btn btn-dark" href="https://www.facebook.com/p/Nueva-Casa-Real-Estate-100054504143172/">Visit Facebook</a>
+        <a class="btn btn-dark" href="https://www.instagram.com/nuevacasa_realestate/">Visit Instagram</a>
+        <a class="btn btn-dark" href="https://www.youtube.com/@nuevacasarealestate2645">Visit YouTube</a>
+      </div>
+
+      <div class="info-box">
+        <strong>Διεύθυνση</strong>
+        Μιαούλη Ανδρέα 31, Πάτρα, 26222
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Πώς ήταν η εμπειρία σας;</h2>
+      <p>Επιλέξτε μία από τις παρακάτω επιλογές.</p>
+
+      <div class="faces">
+        <a class="face-card" href="feedback.html?mood=sad">
+          <span class="face-icon face-sad"><span class="mouth"></span></span>
+          <span class="face-label">Όχι καλή</span>
+        </a>
+
+        <a class="face-card" href="feedback.html?mood=neutral">
+          <span class="face-icon face-neutral"><span class="mouth"></span></span>
+          <span class="face-label">Μέτρια</span>
+        </a>
+
+        <a class="face-card" href="https://search.google.com/local/writereview?placeid=ChIJZ8YNf9BJXhMReOlg_bBxj54">
+          <span class="face-icon face-happy"><span class="mouth"></span></span>
+          <span class="face-label">Πολύ καλή</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Powered by NFC Μπρελόκ • Jewel Art<br>
+      Instagram:
+      <a href="https://www.instagram.com/lazaros_jewelart/">lazaros_jewelart</a>
+    </footer>
+
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll(".btn-choice");
+    const interestInput = document.getElementById("interest");
+
+    buttons.forEach(function(button) {
+      button.addEventListener("click", function() {
+        buttons.forEach(function(item) {
+          item.classList.remove("active");
+        });
+
+        button.classList.add("active");
+        interestInput.value = button.getAttribute("data-value");
+        document.querySelector(".form-box").scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    });
+
+    document.getElementById("interestForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const interest = document.getElementById("interest").value.trim();
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const area = document.getElementById("area").value.trim();
+      const price = document.getElementById("price").value.trim();
+      const comment = document.getElementById("comment").value.trim();
+
+      const subject = "Nueva Casa ενδιαφέρον: " + interest;
+
+      const body =
+        "Νέο ενδιαφέρον από τη DEMO NFC landing page του Nueva Casa\n\n" +
+        "Η σελίδα λειτουργεί ως δοκιμαστικό ψηφιακό προφίλ για 7 ημέρες.\n\n" +
+        "Ενδιαφέρον: " + interest + "\n" +
+        "Ονοματεπώνυμο: " + name + "\n" +
+        "Τηλέφωνο: " + phone + "\n" +
+        "Περιοχή: " + area + "\n" +
+        "Budget / Τιμή: " + price + "\n" +
+        "Σχόλιο: " + comment;
+
+      window.location.href =
+        "mailto:nueva_casa@outlook.com?subject=" +
+        encodeURIComponent(subject) +
+        "&body=" +
+        encodeURIComponent(body);
+    });
+  </script>
+</body>
+</html>
